@@ -3845,7 +3845,9 @@
                                 break;
                                 
                                 case 'qty_req':
-                                row[header.title] = this.getDisplayQuantity(item.qty_req, item);
+                                row[header.title] = (this.hasQuantityChange(item) && !this.isAmendmentDeniedButOriginalValid(item) && item.status_amendent === 'completed')
+                                    ? this.getChangeQuantity(item)
+                                    : this.getDisplayQuantity(item.qty_req, item);
                                 break;
                                 
                                 case 'date_req':
