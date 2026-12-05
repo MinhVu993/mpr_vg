@@ -1535,14 +1535,7 @@
                     
                 } else if (this.statusFilter === 4) { // Tab: Approved
                     result = result.filter(item => {
-                        const isCompleted = (item.status_endyear === 'completed') || 
-                        (!item.status_endyear && item.status_amendent === 'completed') ||
-                        (!item.status_endyear && !item.status_amendent && item.status === 'completed');
-                        if (!isCompleted) return false;
-                        if (this.canApproveItemForTodo(item)) {
-                            return false;
-                        }
-                        return true;
+                        return item.status === 'completed';
                     });
                     
                 } else if (this.statusFilter === 5) { // Tab: Rejected
@@ -2526,7 +2519,7 @@
                     }
                     
                     // --- Count Completed ---
-                    if (currentStatus === 'completed') {
+                    if (item.status === 'completed') {
                         completed++;
                     }
                     
